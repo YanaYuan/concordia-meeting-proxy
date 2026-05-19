@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concordia Meeting Proxy</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Inter, -apple-system, system-ui, sans-serif;
+  background: #0a0a0a;
+  color: #ededed;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Nav */
+nav {
+  padding: 24px 0;
+  border-bottom: 1px solid #1a1a1a;
+}
+nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.logo span { color: #3b9eff; }
+
+/* Hero */
+.hero {
+  padding: 120px 0 80px;
+  text-align: center;
+}
+.hero h1 {
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+.hero h1 span { color: #3b9eff; }
+.hero p {
+  font-size: 18px;
+  color: #888;
+  max-width: 480px;
+  margin: 0 auto 48px;
+}
+.cta {
+  display: inline-block;
+  padding: 14px 32px;
+  background: #ededed;
+  color: #0a0a0a;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: opacity 0.2s;
+}
+.cta:hover { opacity: 0.85; }
+
+/* Mock UI */
+.mock {
+  margin: 64px auto 0;
+  max-width: 560px;
+  border: 1px solid #222;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #111;
+}
+.mock-bar {
+  height: 32px;
+  background: #161616;
+  border-bottom: 1px solid #222;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 6px;
+}
+.mock-dot { width: 8px; height: 8px; border-radius: 50%; background: #333; }
+.mock-body {
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.mock-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: #1e3a5f;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.mock-avatar svg { width: 28px; height: 28px; }
+.mock-info { text-align: left; }
+.mock-info .name { font-size: 14px; font-weight: 600; }
+.mock-info .status { font-size: 12px; color: #666; margin-top: 2px; }
+.mock-badge {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 4px 10px;
+  border: 1px solid #2a2a2a;
+  border-radius: 4px;
+  color: #3b9eff;
+  white-space: nowrap;
+}
+
+/* Features */
+.features {
+  padding: 100px 0;
+  border-top: 1px solid #1a1a1a;
+}
+.features h2 {
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #555;
+  margin-bottom: 48px;
+}
+.feature-list { list-style: none; }
+.feature-list li {
+  padding: 24px 0;
+  border-bottom: 1px solid #1a1a1a;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  align-items: baseline;
+}
+.feature-list li:last-child { border-bottom: none; }
+.feature-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ededed;
+}
+.feature-desc {
+  font-size: 14px;
+  color: #777;
+}
+
+/* Install */
+.install {
+  padding: 100px 0;
+  border-top: 1px solid #1a1a1a;
+}
+.install h2 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 48px;
+  text-align: center;
+}
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 600px;
+  margin: 0 auto 48px;
+}
+.step {
+  display: flex;
+  gap: 20px;
+  align-items: baseline;
+}
+.step-num {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3b9eff;
+  flex-shrink: 0;
+  width: 20px;
+}
+.step-content {
+  flex: 1;
+}
+.step-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.step-desc {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 12px;
+}
+.code-block {
+  background: #141414;
+  border: 1px solid #222;
+  border-radius: 6px;
+  padding: 14px 18px;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: #ccc;
+  overflow-x: auto;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.code-block .comment { color: #555; }
+.code-block .highlight { color: #3b9eff; }
+.install .cta-wrap { text-align: center; }
+
+/* Footer */
+footer {
+  padding: 48px 0;
+  border-top: 1px solid #1a1a1a;
+  text-align: center;
+}
+footer p {
+  font-size: 13px;
+  color: #444;
+}
+
+@media (max-width: 600px) {
+  .feature-list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .mock-body { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">Concordia <span>Meeting Proxy</span></div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <h1>你的会议，<span>AI 替你去。</span></h1>
+    <p>Concordia 代你静默参加 Teams 会议。虚拟摄像头标明 AI 身份，会后自动生成 recap。你只需要看结果。</p>
+    <a href="https://microsoftapc-my.sharepoint.com/:u:/g/personal/yinyuan_microsoft_com1/IQAOb3_-Q9qaRIcAOaL1XhOHAZu_lX969ycW6l5jd6ORZGg" class="cta">下载安装脚本</a>
+
+    <div class="mock">
+      <div class="mock-bar">
+        <div class="mock-dot"></div>
+        <div class="mock-dot"></div>
+        <div class="mock-dot"></div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-7 8-7s8 3 8 7"/><line x1="12" y1="1" x2="12" y2="4"/><circle cx="12" cy="1" r="1" fill="white"/></svg>
+        </div>
+        <div class="mock-info">
+          <div class="name">Concordia AI Notetaker</div>
+          <div class="status">正在旁听会议...</div>
+        </div>
+        <div class="mock-badge">AI 代参会</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <h2>核心能力</h2>
+    <ul class="feature-list">
+      <li>
+        <span class="feature-label">静默旁听</span>
+        <span class="feature-desc">AI 代你加入 Teams 会议，全程录音并转写。不打扰任何参会者。</span>
+      </li>
+      <li>
+        <span class="feature-label">AI 身份标识</span>
+        <span class="feature-desc">虚拟摄像头实时显示 AI 代参会标识，参会者清楚知道这不是你本人。</span>
+      </li>
+      <li>
+        <span class="feature-label">会后 Recap</span>
+        <span class="feature-desc">会议结束后自动生成结构化摘要：决策、行动项、与你相关的要点。</span>
+      </li>
+      <li>
+        <span class="feature-label">一句话触发</span>
+        <span class="feature-desc">对 Concordia 说"代我参会"即可。支持日历事件自动匹配。</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="install">
+  <div class="container">
+    <h2>安装</h2>
+    <div class="steps">
+
+      <div class="step">
+        <span class="step-num">01</span>
+        <div class="step-content">
+          <div class="step-title">下载安装脚本</div>
+          <div class="step-desc">点击下方按钮下载 <code>install_meeting_proxy.ps1</code>，保存到 DevBox 上的任意位置（比如桌面）。</div>
+          <a href="https://microsoftapc-my.sharepoint.com/:u:/g/personal/yinyuan_microsoft_com1/IQAOb3_-Q9qaRIcAOaL1XhOHAZu_lX969ycW6l5jd6ORZGg" class="cta" style="font-size:13px; padding:10px 24px;">下载 install_meeting_proxy.ps1</a>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">02</span>
+        <div class="step-content">
+          <div class="step-title">运行安装脚本</div>
+          <div class="step-desc">在 DevBox 上打开 PowerShell，输入以下命令。把路径替换成你实际保存的位置。</div>
+          <div class="code-block"><span class="comment"># 如果保存在桌面：</span>
+powershell -ExecutionPolicy Bypass -File "<span class="highlight">$env:USERPROFILE\Desktop</span>\install_meeting_proxy.ps1"
+
+<span class="comment"># 如果保存在下载文件夹：</span>
+powershell -ExecutionPolicy Bypass -File "<span class="highlight">$env:USERPROFILE\Downloads</span>\install_meeting_proxy.ps1"</div>
+          <div class="step-desc" style="margin-top:12px; font-size:13px; color:#555;">脚本会自动安装 OBS 虚拟摄像头驱动和 Python 依赖，并部署 Skill 文件。首次安装后建议重启 DevBox。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">03</span>
+        <div class="step-content">
+          <div class="step-title">使用</div>
+          <div class="step-desc">安装完成后，对 Concordia 说：</div>
+          <div class="code-block" style="font-family:Inter,-apple-system,sans-serif; font-size:15px; color:#ededed;">用虚拟摄像头代我参加 <span class="highlight">[会议名称]</span></div>
+          <div class="step-desc" style="margin-top:12px; font-size:13px; color:#555;">首次使用前需关闭 DevBox 上所有 Edge 浏览器窗口。首次可能需要手动允许一次摄像头权限。</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Concordia Meeting Proxy &mdash; Built for focus.</p>
+  </div>
+</footer>
+
+</body>
+</html>
